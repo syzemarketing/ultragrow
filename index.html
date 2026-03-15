@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewHub – Video Reviews</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container-xl px-3 px-md-4">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="logo.png" width="150" alt="">
+          </div>
+        </div>
+        <div class="balance-card">
+          <span class="balance-label">Your Balance</span>
+          <span class="balance-value" id="headerBalance">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-content">
+    <div class="container-xl px-3 px-md-4">
+      <div class="row g-4">
+
+        <!-- ── Left Column: Player + Meta + Quiz ── -->
+        <div class="col-12 col-lg-8">
+
+          <!-- Progress Indicator -->
+          <div class="progress-wrapper mb-3">
+            <div class="progress-info">
+              <span class="progress-label" id="progressLabel">Step 1 of 3</span>
+              <span class="progress-pct" id="progressPct">33%</span>
+            </div>
+            <div class="progress" style="height:5px; border-radius:10px;">
+              <div class="progress-bar" id="stepProgressBar" role="progressbar"
+                   style="width:33%" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+
+          <!-- Video Player -->
+          <div class="player-wrapper mb-3" id="playerWrapper">
+            <div class="player-container" id="playerContainer">
+              <!-- iframe injected by JS -->
+            </div>
+            <div class="player-loading" id="playerLoading">
+              <div class="spinner"></div>
+            </div>
+          </div>
+
+          <!-- Video Title & Stats -->
+          <h1 class="video-title" id="videoTitle">Loading…</h1>
+          <div class="video-stats" id="videoStats">…</div>
+
+          <!-- Channel Block -->
+          <div class="channel-block">
+            <div class="channel-left">
+              <div class="channel-avatar" id="channelAvatar">B</div>
+              <div class="channel-details">
+                <div class="channel-name-row">
+                  <span class="channel-name" id="channelName">Burgerville</span>
+                  <span class="verified-badge" title="Verified channel">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="white">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="channel-subs">1.2M subscribers</span>
+              </div>
+            </div>
+            <button class="btn-subscribe">Subscribe</button>
+          </div>
+
+          <!-- Quiz Block -->
+          <div class="quiz-block" id="quizBlock">
+            <div class="quiz-header-row">
+              <div class="quiz-icon">📋</div>
+              <div>
+                <div class="quiz-tag">Paid Review Task</div>
+                <div class="quiz-instruction">Answer the question to earn your reward:</div>
+              </div>
+            </div>
+            <p class="quiz-question" id="quizQuestion">Loading question…</p>
+            <div class="quiz-buttons">
+              <button class="btn-quiz btn-quiz-no" onclick="handleAnswer('not_relevant')">
+                <span class="btn-quiz-emoji">👎</span>
+                <span>Not Relevant</span>
+              </button>
+              <button class="btn-quiz btn-quiz-yes" onclick="handleAnswer('relevant')">
+                <span class="btn-quiz-emoji">👍</span>
+                <span>Relevant</span>
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /col-lg-8 -->
+
+        <!-- ── Right Column: Sidebar Thumbnails ── -->
+        <div class="col-12 col-lg-4">
+          <div class="sidebar-label">Review Queue</div>
+          <div id="sidebarThumbs" class="sidebar-list"></div>
+        </div>
+
+      </div><!-- /row -->
+    </div><!-- /container -->
+  </main>
+
+  <!-- ===== REWARD MODAL ===== -->
+  <div class="modal fade" id="rewardModal" tabindex="-1"
+       data-bs-backdrop="static" data-bs-keyboard="false"
+       aria-labelledby="rewardModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content reward-modal">
+        <div class="modal-body p-4 text-center">
+
+          <div class="modal-emoji" id="modalEmoji">🎉</div>
+          <h4 class="modal-title-text" id="rewardModalLabel">Thanks for your review!</h4>
+          <p class="modal-subtitle" id="rewardSubtitle">Your feedback has been recorded.</p>
+
+          <div class="reward-row reward-row-earned">
+            <span>Reward earned:</span>
+            <span class="reward-earned" id="rewardAmount">+$0.00</span>
+          </div>
+          <div class="reward-row reward-row-total">
+            <span>Total balance:</span>
+            <span class="reward-total" id="rewardTotal">$0.00</span>
+          </div>
+
+          <div class="modal-dots" id="modalStepsIndicator"></div>
+
+          <button class="btn-continue" id="modalContinueBtn" onclick="handleModalContinue()">
+            Next Video →
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
